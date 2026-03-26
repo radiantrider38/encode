@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encoding — How Reality Becomes Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       NAV
+  ═══════════════════════════════════════════════════ -->
+  <nav class="nav">
+    <div class="nav-logo">ENC</div>
+    <div class="nav-links">
+      <a href="#binary">Binary</a>
+      <a href="#text">Text</a>
+      <a href="#image">Image</a>
+      <a href="#audio">Audio</a>
+      <a href="#video">Video</a>
+      <a href="#compression">Compression</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════
+       HERO — INTRO
+  ═══════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <!-- Animated binary rain canvas -->
+      <canvas id="binaryCanvas"></canvas>
+      <!-- Gradient overlay -->
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-label">A Systems Study</div>
+      <h1 class="hero-title">
+        <span class="line">Encoding is how</span>
+        <span class="line accent-line">reality</span>
+        <span class="line">becomes data</span>
+      </h1>
+      <p class="hero-sub">
+        Every letter you read. Every frame you watch.<br />
+        Every note you hear. A single principle underlies all of it.
+      </p>
+      <div class="hero-scroll-cue">
+        <div class="scroll-line"></div>
+        <span>Scroll to explore</span>
+      </div>
+    </div>
+
+    <!-- Floating stat cards -->
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">256</div>
+        <div class="stat-label">values per byte</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1,114,112</div>
+        <div class="stat-label">Unicode code points</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">44,100</div>
+        <div class="stat-label">audio samples/sec</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       BINARY FOUNDATION
+  ═══════════════════════════════════════════════════ -->
+  <section class="section binary-section" id="binary">
+    <div class="section-meta">
+      <span class="section-index">01</span>
+      <span class="section-tag">Foundation</span>
+    </div>
+
+    <div class="binary-layout">
+      <div class="binary-left">
+        <h2 class="section-title">Everything is<br /><em>voltage</em></h2>
+        <p class="section-body">
+          At the physical layer, information is stored as electrical states. High or low. On or off. One or zero. From this single binary constraint, all digital information emerges.
+        </p>
+        <div class="bit-progression">
+          <div class="bit-row">
+            <span class="bit-label">1 bit</span>
+            <div class="bit-track">
+              <div class="bit-cell active" data-val="1">1</div>
+            </div>
+            <span class="bit-info">2 states</span>
+          </div>
+          <div class="bit-row">
+            <span class="bit-label">4 bits</span>
+            <div class="bit-track">
+              <div class="bit-cell active" data-val="1">1</div>
+              <div class="bit-cell" data-val="0">0</div>
+              <div class="bit-cell active" data-val="1">1</div>
+              <div class="bit-cell" data-val="0">0</div>
+            </div>
+            <span class="bit-info">16 states</span>
+          </div>
+          <div class="bit-row">
+            <span class="bit-label">8 bits</span>
+            <div class="bit-track" id="byteTrack">
+              <div class="bit-cell active">0</div>
+              <div class="bit-cell active">1</div>
+              <div class="bit-cell">0</div>
+              <div class="bit-cell active">0</div>
+              <div class="bit-cell">0</div>
+              <div class="bit-cell active">0</div>
+              <div class="bit-cell active">0</div>
+              <div class="bit-cell">1</div>
+            </div>
+            <span class="bit-info">256 states</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="binary-right">
+        <!-- Animated byte display -->
+        <div class="byte-display">
+          <div class="byte-visual" id="byteVisual">
+            <div class="byte-bits" id="byteBits">
+              <!-- 8 bits rendered by JS -->
+            </div>
+            <div class="byte-decimal" id="byteDecimal">65</div>
+            <div class="byte-hex" id="byteHex">0x41</div>
+            <div class="byte-char" id="byteChar">A</div>
+          </div>
+          <div class="byte-slider-wrap">
+            <input type="range" min="0" max="255" value="65" class="byte-slider" id="byteSlider" />
+            <div class="slider-labels">
+              <span>0</span><span>255</span>
+            </div>
+          </div>
+          <p class="byte-hint">Drag to explore all 256 byte values</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       TEXT ENCODING
+  ═══════════════════════════════════════════════════ -->
+  <section class="section text-section" id="text">
+    <div class="section-meta">
+      <span class="section-index">02</span>
+      <span class="section-tag">Text Encoding</span>
+    </div>
+
+    <div class="text-layout">
+      <div class="text-header">
+        <h2 class="section-title">Characters as<br /><em>coordinates</em></h2>
+        <p class="section-body">
+          Every character is assigned a unique number — a code point. That number is then encoded as bytes. ASCII was the first map. Unicode became the universal standard.
+        </p>
+      </div>
+
+      <div class="char-transform">
+        <div class="char-pipeline">
+          <div class="pipe-stage">
+            <div class="pipe-label">Character</div>
+            <div class="pipe-value char-big" id="charDisplay">A</div>
+          </div>
+          <div class="pipe-arrow">
+            <svg viewBox="0 0 40 12"><path d="M0 6 H34 M28 1 L39 6 L28 11" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-label">Unicode Point</div>
+            <div class="pipe-value code-val" id="unicodeDisplay">U+0041</div>
+          </div>
+          <div class="pipe-arrow">
+            <svg viewBox="0 0 40 12"><path d="M0 6 H34 M28 1 L39 6 L28 11" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-label">Decimal</div>
+            <div class="pipe-value code-val" id="decimalDisplay">65</div>
+          </div>
+          <div class="pipe-arrow">
+            <svg viewBox="0 0 40 12"><path d="M0 6 H34 M28 1 L39 6 L28 11" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-label">Binary (UTF-8)</div>
+            <div class="pipe-value binary-val" id="binaryDisplay">01000001</div>
+          </div>
+        </div>
+
+        <!-- Interactive keyboard -->
+        <div class="char-keyboard">
+          <div class="kb-hint">Select a character</div>
+          <div class="kb-row" id="kbRow">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Encoding systems comparison -->
+      <div class="encoding-systems">
+        <div class="enc-system">
+          <div class="enc-name">ASCII</div>
+          <div class="enc-range">0 – 127</div>
+          <div class="enc-desc">7-bit. English only. 128 characters.</div>
+          <div class="enc-bar"><div class="enc-fill" style="width:0.012%"></div></div>
+        </div>
+        <div class="enc-system">
+          <div class="enc-name">Latin-1</div>
+          <div class="enc-range">0 – 255</div>
+          <div class="enc-desc">8-bit. Western Europe. 256 characters.</div>
+          <div class="enc-bar"><div class="enc-fill" style="width:0.023%"></div></div>
+        </div>
+        <div class="enc-system featured">
+          <div class="enc-name">Unicode</div>
+          <div class="enc-range">0 – 1,114,111</div>
+          <div class="enc-desc">Variable-width. Every script. 1.1M+ code points.</div>
+          <div class="enc-bar"><div class="enc-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       IMAGE ENCODING
+  ═══════════════════════════════════════════════════ -->
+  <section class="section image-section" id="image">
+    <div class="section-meta">
+      <span class="section-index">03</span>
+      <span class="section-tag">Image Encoding</span>
+    </div>
+
+    <div class="image-layout">
+      <div class="image-header">
+        <h2 class="section-title">Images as<br /><em>matrices</em></h2>
+        <p class="section-body">
+          An image is a two-dimensional grid of pixels. Each pixel stores three values — red, green, blue — each an integer from 0 to 255. A 1920×1080 image contains over 6 million such values.
+        </p>
+      </div>
+
+      <div class="pixel-demo">
+        <div class="pixel-grid-wrap">
+          <canvas id="pixelCanvas" width="300" height="300"></canvas>
+          <div class="pixel-tooltip" id="pixelTooltip"></div>
+        </div>
+
+        <div class="pixel-info">
+          <div class="rgb-display" id="rgbDisplay">
+            <div class="rgb-channel r">
+              <span class="rgb-label">R</span>
+              <div class="rgb-bar"><div class="rgb-fill" id="rFill" style="width:60%"></div></div>
+              <span class="rgb-val" id="rVal">153</span>
+            </div>
+            <div class="rgb-channel g">
+              <span class="rgb-label">G</span>
+              <div class="rgb-bar"><div class="rgb-fill" id="gFill" style="width:80%"></div></div>
+              <span class="rgb-val" id="gVal">204</span>
+            </div>
+            <div class="rgb-channel b">
+              <span class="rgb-label">B</span>
+              <div class="rgb-bar"><div class="rgb-fill" id="bFill" style="width:100%"></div></div>
+              <span class="rgb-val" id="bVal">255</span>
+            </div>
+            <div class="rgb-swatch" id="rgbSwatch" style="background: rgb(153,204,255)"></div>
+            <div class="rgb-hex" id="rgbHex">#99CCFF</div>
+          </div>
+
+          <div class="res-concept">
+            <div class="res-label">Resolution as density</div>
+            <div class="res-grid-row">
+              <div class="res-grid-item">
+                <div class="res-grid tiny"></div>
+                <span>8×8</span>
+              </div>
+              <div class="res-grid-item">
+                <div class="res-grid small"></div>
+                <span>16×16</span>
+              </div>
+              <div class="res-grid-item">
+                <div class="res-grid medium"></div>
+                <span>32×32</span>
+              </div>
+              <div class="res-grid-item active">
+                <div class="res-grid large"></div>
+                <span>64×64</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="color-model-note">
+        <div class="cm-item">
+          <span class="cm-tag">RGB</span>
+          <span class="cm-desc">Screens — additive light</span>
+        </div>
+        <div class="cm-sep"></div>
+        <div class="cm-item">
+          <span class="cm-tag">CMYK</span>
+          <span class="cm-desc">Print — subtractive ink</span>
+        </div>
+        <div class="cm-sep"></div>
+        <div class="cm-item">
+          <span class="cm-tag">YCbCr</span>
+          <span class="cm-desc">Video — luminance + chroma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       AUDIO ENCODING
+  ═══════════════════════════════════════════════════ -->
+  <section class="section audio-section" id="audio">
+    <div class="section-meta">
+      <span class="section-index">04</span>
+      <span class="section-tag">Audio Encoding</span>
+    </div>
+
+    <div class="audio-layout">
+      <div class="audio-header">
+        <h2 class="section-title">Sound as<br /><em>samples</em></h2>
+        <p class="section-body">
+          Sound is continuous pressure variation. To store it digitally, we take snapshots — samples — at regular intervals. The Nyquist theorem states that sampling at twice the maximum frequency perfectly reconstructs the original signal.
+        </p>
+      </div>
+
+      <div class="waveform-demo">
+        <div class="waveform-controls">
+          <div class="wf-control">
+            <label>Sample Rate</label>
+            <div class="wf-options" id="sampleRateOptions">
+              <button class="wf-opt" data-rate="8000">8 kHz</button>
+              <button class="wf-opt" data-rate="22050">22 kHz</button>
+              <button class="wf-opt active" data-rate="44100">44.1 kHz</button>
+            </div>
+          </div>
+          <div class="wf-control">
+            <label>Bit Depth</label>
+            <div class="wf-options" id="bitDepthOptions">
+              <button class="wf-opt" data-depth="8">8-bit</button>
+              <button class="wf-opt active" data-depth="16">16-bit</button>
+              <button class="wf-opt" data-depth="24">24-bit</button>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="waveCanvas" width="800" height="220"></canvas>
+
+        <div class="audio-stats">
+          <div class="astat">
+            <div class="astat-val" id="sampleRateDisplay">44,100</div>
+            <div class="astat-label">samples / second</div>
+          </div>
+          <div class="astat">
+            <div class="astat-val" id="bitDepthDisplay">65,536</div>
+            <div class="astat-label">amplitude levels</div>
+          </div>
+          <div class="astat">
+            <div class="astat-val" id="bitrateDisplay">1,411</div>
+            <div class="astat-label">kbps uncompressed</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nyquist-note">
+        <div class="nyquist-formula">
+          <span class="nf-label">Nyquist Theorem</span>
+          <span class="nf-eq">f<sub>s</sub> &ge; 2 &times; f<sub>max</sub></span>
+        </div>
+        <p>Human hearing reaches ~20 kHz. CD quality samples at 44.1 kHz — more than twice the maximum audible frequency.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       VIDEO ENCODING
+  ═══════════════════════════════════════════════════ -->
+  <section class="section video-section" id="video">
+    <div class="section-meta">
+      <span class="section-index">05</span>
+      <span class="section-tag">Video Encoding</span>
+    </div>
+
+    <div class="video-layout">
+      <div class="video-header">
+        <h2 class="section-title">Motion as<br /><em>difference</em></h2>
+        <p class="section-body">
+          Video is not stored as a sequence of independent images. Instead, codecs exploit temporal redundancy — only the differences between frames are stored. This is the core insight behind all modern video compression.
+        </p>
+      </div>
+
+      <div class="frame-demo">
+        <div class="frame-sequence" id="frameSequence">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="frame-legend">
+          <div class="fl-item">
+            <div class="fl-dot keyframe"></div>
+            <span>I-frame (Keyframe) — full image stored</span>
+          </div>
+          <div class="fl-item">
+            <div class="fl-dot pframe"></div>
+            <span>P-frame (Predicted) — difference from previous</span>
+          </div>
+          <div class="fl-item">
+            <div class="fl-dot bframe"></div>
+            <span>B-frame (Bidirectional) — interpolated from both directions</span>
+          </div>
+        </div>
+
+        <div class="motion-vectors">
+          <div class="mv-title">Motion Vector Concept</div>
+          <canvas id="motionCanvas" width="600" height="180"></canvas>
+          <p class="mv-desc">Instead of storing a full frame, the encoder stores vectors: "block at (x,y) moved to (x+Δx, y+Δy)"</p>
+        </div>
+      </div>
+
+      <div class="codec-comparison">
+        <div class="codec-item">
+          <div class="codec-name">H.264</div>
+          <div class="codec-era">2003</div>
+          <div class="codec-bar"><div class="codec-fill" style="width:100%"></div></div>
+          <div class="codec-size">reference</div>
+        </div>
+        <div class="codec-item">
+          <div class="codec-name">H.265 / HEVC</div>
+          <div class="codec-era">2013</div>
+          <div class="codec-bar"><div class="codec-fill" style="width:50%"></div></div>
+          <div class="codec-size">~50% smaller</div>
+        </div>
+        <div class="codec-item">
+          <div class="codec-name">AV1</div>
+          <div class="codec-era">2018</div>
+          <div class="codec-bar"><div class="codec-fill" style="width:40%"></div></div>
+          <div class="codec-size">~40% smaller</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       COMPRESSION
+  ═══════════════════════════════════════════════════ -->
+  <section class="section compression-section" id="compression">
+    <div class="section-meta">
+      <span class="section-index">06</span>
+      <span class="section-tag">Compression</span>
+    </div>
+
+    <div class="compression-layout">
+      <div class="comp-header">
+        <h2 class="section-title">Redundancy<br /><em>eliminated</em></h2>
+        <p class="section-body">
+          Compression exploits patterns. If a pattern repeats, store it once and reference it. The more predictable the data, the higher the compression ratio.
+        </p>
+      </div>
+
+      <div class="rle-demo">
+        <div class="rle-title">Run-Length Encoding</div>
+        <div class="rle-original" id="rleOriginal">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="rle-arrow">
+          <svg viewBox="0 0 20 60" width="20" height="60"><path d="M10 0 V50 M4 44 L10 56 L16 44" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div class="rle-compressed" id="rleCompressed">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="rle-stats" id="rleStats"></div>
+      </div>
+
+      <div class="comp-types">
+        <div class="ct-card">
+          <div class="ct-label">Lossless</div>
+          <div class="ct-desc">Every bit recoverable. ZIP, PNG, FLAC.</div>
+          <div class="ct-vis">
+            <div class="ct-bar-wrap">
+              <div class="ct-bar-orig">100%</div>
+              <div class="ct-bar-comp lossless">~60%</div>
+            </div>
+          </div>
+        </div>
+        <div class="ct-card">
+          <div class="ct-label">Lossy</div>
+          <div class="ct-desc">Imperceptible data discarded. JPEG, MP3, H.264.</div>
+          <div class="ct-vis">
+            <div class="ct-bar-wrap">
+              <div class="ct-bar-orig">100%</div>
+              <div class="ct-bar-comp lossy">~5%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       UNIFIED SYSTEM VIEW
+  ═══════════════════════════════════════════════════ -->
+  <section class="section unified-section" id="unified">
+    <div class="section-meta">
+      <span class="section-index">07</span>
+      <span class="section-tag">Unified View</span>
+    </div>
+
+    <div class="unified-layout">
+      <h2 class="section-title unified-title">One principle.<br /><em>Four expressions.</em></h2>
+      <p class="section-body unified-body">
+        Text, image, audio, and video differ only in what they represent and how their data is structured — not in how they are ultimately stored. All collapse to the same substrate.
+      </p>
+
+      <div class="unified-diagram">
+        <div class="ud-center">
+          <div class="ud-core">
+            <div class="ud-core-label">Binary</div>
+            <div class="ud-core-sub">0 &amp; 1</div>
+          </div>
+        </div>
+
+        <div class="ud-nodes">
+          <div class="ud-node" data-type="text">
+            <div class="ud-node-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 6h16M4 10h10M4 14h12M4 18h8"/>
+              </svg>
+            </div>
+            <span>Text</span>
+            <div class="ud-node-sub">code points → bytes</div>
+          </div>
+          <div class="ud-node" data-type="image">
+            <div class="ud-node-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <path d="M21 15l-5-5L5 21"/>
+              </svg>
+            </div>
+            <span>Image</span>
+            <div class="ud-node-sub">pixels → RGB triplets</div>
+          </div>
+          <div class="ud-node" data-type="audio">
+            <div class="ud-node-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM21 16a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <span>Audio</span>
+            <div class="ud-node-sub">samples → amplitudes</div>
+          </div>
+          <div class="ud-node" data-type="video">
+            <div class="ud-node-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M10 9l5 3-5 3V9z"/>
+              </svg>
+            </div>
+            <span>Video</span>
+            <div class="ud-node-sub">frames → delta streams</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="unified-principle">
+        <blockquote>
+          Representation is abstraction. Every encoding is a mapping from human-meaningful signals to machine-operational integers.
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <div class="footer-content">
+      <div class="footer-left">
+        <span class="footer-logo">ENC</span>
+        <span class="footer-tagline">Encoding — A systems study</span>
+      </div>
+      <div class="footer-right">
+        <span>Built with pure HTML · CSS · JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
